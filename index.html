@@ -123,7 +123,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function wa(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
 function pic(p,i,cls,small){
   var s=p.images[i];
-  return s?'<img class="'+cls+'" src="'+esc(s)+'" alt="'+esc(p.name)+'" loading="lazy">'
+  if(s){
+    var dot=s.lastIndexOf("."), base=dot<0?s:s.substring(0,dot);
+    s=(small?"optimized/thumb/":"optimized/full/")+base.replace(/^sarees\//,"")+".webp";
+  }
+  return s?'<img class="'+cls+'" src="'+esc(s)+'" alt="'+esc(p.name)+'" loading="'+(small?"lazy":"eager")+'" decoding="async">'
           :'<div class="'+cls+' g" style="background:linear-gradient(160deg,'+p.color+',#00000066)">PHOTO COMING SOON</div>';
 }
 function cardHTML(p,i){
