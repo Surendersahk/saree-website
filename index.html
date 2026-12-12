@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KANCHIWEAVESCHARM</title>
+<style>
+:root{--bg:#fffdf9;--fg:#2a1f1a;--mut:#7a6a60;--line:#eadfd2;--card:#fff;--acc:#8a1c2b;--accfg:#fff;--bar:#2a1f1a;--barfg:#f3e6cf;--stage:#f4ece1}
+@media (prefers-color-scheme:dark){:root{--bg:#17120f;--fg:#f3e9df;--mut:#b3a396;--line:#35291f;--card:#211a15;--acc:#d9596b;--accfg:#17120f;--bar:#000;--barfg:#e8d3a8;--stage:#0e0b09}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:inherit}
+.bar{background:var(--bar);color:var(--barfg);text-align:center;font:13px/1 system-ui,sans-serif;padding:10px 12px;letter-spacing:.04em}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 5vw;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;margin:0}
+.logo a{text-decoration:none}
+.logo small{display:block;font:11px system-ui,sans-serif;letter-spacing:.3em;color:var(--mut);margin-top:2px}
+nav{display:flex;gap:20px;font:14px system-ui,sans-serif}nav a{text-decoration:none}nav a:hover{color:var(--acc)}
+.hero{text-align:center;padding:38px 5vw 16px}.hero h2{font-size:32px;font-weight:400;margin:0 0 6px}.hero p{margin:0;color:var(--mut);font-style:italic}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 5vw;font:14px system-ui,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip,select{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;padding:8px 5vw 40px;max-width:1300px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.ph{aspect-ratio:3/4;width:100%;object-fit:cover;display:block}
+.g{display:flex;align-items:flex-end;justify-content:center;color:rgba(255,255,255,.85);font:11px system-ui,sans-serif;padding:10px;letter-spacing:.1em}
+.info{padding:12px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font:11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.nm{font-size:16px;margin:0}
+/* detail */
+.back{display:inline-block;margin:18px 5vw 0;font:14px system-ui,sans-serif;text-decoration:none;color:var(--mut)}
+.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;padding:16px 5vw 30px;max-width:1200px;margin:auto}
+@media(max-width:800px){.det{grid-template-columns:1fr;gap:20px}}
+.gal{position:relative;background:var(--stage);border-radius:6px;overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.slide img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.slide .g{width:100%;height:100%;align-items:center}
+.nv{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.nv.l{left:10px}.nv.r{right:10px}
+.cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font:12px system-ui,sans-serif;padding:3px 10px;border-radius:99px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.th{flex:0 0 64px;height:80px;border:2px solid transparent;border-radius:4px;overflow:hidden;padding:0;background:var(--stage);cursor:pointer;opacity:.6}
+.th.on{border-color:var(--acc);opacity:1}.th img,.th div{width:100%;height:100%;object-fit:cover;display:block}
+.dt h2{font-size:24px;font-weight:400;margin:0 0 8px;letter-spacing:.02em}
+.b{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:4px;font:14px system-ui,sans-serif;letter-spacing:.06em;margin-bottom:10px}
+.b1{border:1px solid var(--fg)}.b2{background:var(--fg);color:var(--bg)}
+.dsc{color:var(--mut);margin:18px 0}
+.sp{font:14px system-ui,sans-serif;border-top:1px solid var(--line)}
+.sp div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.sp b{flex:0 0 100px}
+.nt{font:14px system-ui,sans-serif;color:var(--mut);padding-left:18px}
+.more{max-width:1300px;margin:0 auto;padding:10px 0 40px}.more h3{text-align:center;font-weight:400;font-size:22px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%}
+footer{border-top:1px solid var(--line);text-align:center;padding:26px 5vw;color:var(--mut);font:13px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="bar">Free shipping across India </div>
+<header>
+  <h1 class="logo"><a href="#">KANCHIWEAVESCHARM<small>HANDWOVEN SAREES</small></a></h1>
+  <nav><a href="#">Home</a><a href="#">Collection</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div id="list">
+  <section class="hero"><h2>Silk Collection</h2><p>Authentic, traditional weaves made with care</p></section>
+  <div class="tools"><div class="chips" id="chips"></div></div>
+  <main class="grid" id="grid"></main>
+</div>
+
+<div id="detail" hidden>
+  <a class="back" href="#">← Back to collection</a>
+  <div class="det" id="det"></div>
+  <section class="more"><h3>You may also like</h3><div class="grid" id="more"></div></section>
+</div>
+
+<footer id="contact"><p>KANCHIWEAVESCHARM · Your town, Tamil Nadu</p><p>Call / WhatsApp: +91 9042455627 · © 2026</p></footer>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+// =================== EDIT HERE ===================
+var WHATSAPP = "919042455627";   // country code + number, no + or spaces
+
+// Shown on every saree unless that saree has its own value
+var DEFAULTS = {
+  desc: "A saree woven with a good density of pure silk, the way it was made in our grandmothers’ days. A true heirloom that can be passed on to the next generation.",
+  specs: [["Material","Pure Silk Kanchivaram"],["Weight","0.65 – 0.75 Kg"],["Length",""],["Width","48 inches"],["Wash care","Dry wash recommended"]],
+  notes: ["Ready stock. Shipped within 2 business days.","Contrast blouse as shown in the last picture.","We ship worldwide.","Colour may vary slightly due to camera and screen."]
+};
+
+var PRODUCTS = [
+ {name:"VAIRAVOOSI Pink with choclate brown pure 3 gram gold zari kanchivaram", cat:"Pure Zari", price:0, color:"#8a7a2a", images:["sarees/saree-1/1.jpg.jpeg","sarees/saree-1/2.jpg.jpeg","sarees/saree-1/3.jpg.jpeg","sarees/saree-1/4.jpg.jpeg","sarees/saree-1/5.jpg.jpeg"]},
+ {name:"8 kol Royal Blue with malli buttas and temple border", cat:"8 kol", price:0, color:"#7a1f2b", images:["sarees/saree-2/1.jpg","sarees/saree-2/2.jpg","sarees/saree-2/3.jpg","sarees/saree-2/4.jpg","sarees/saree-2/5.jpg","sarees/saree-2/6.jpg","sarees/saree-2/7.jpg","sarees/saree-2/8.jpg"]},
+ {name:"VAIRAVOOSI Lavender colour with grand Mundhani pure 3 gram gold zari", cat:"Pure Zari", price:0, color:"#1f5a43", images:["sarees/saree-3/1 (1).jpg","sarees/saree-3/1 (2).jpg","sarees/saree-3/1 (3).jpg","sarees/saree-3/1 (4).jpg","sarees/saree-3/1 (5).jpg","sarees/saree-3/1 (6).jpg","sarees/saree-3/1 (7).jpg","sarees/saree-3/1 (8).jpg","sarees/saree-3/1 (9).jpg"]},
+ {name:"RED BRIDAL KANJIVARAM PURE PATTU SAREE", cat:"All", price:0, color:"#c2185b", images:["sarees/saree-4/1 (1).jpg","sarees/saree-4/1 (2).jpg","sarees/saree-4/1 (3).jpg","sarees/saree-4/1 (4).jpg","sarees/saree-4/1 (5).jpg","sarees/saree-4/1 (6).jpg","sarees/saree-4/1 (7).jpg","sarees/saree-4/1 (8).jpg","sarees/saree-4/1 (9).jpg"]},
+ {name:"ONE SIDE LONG BORDER / 4 PETTU BORDER UNIQUE STYLE OF PURE KANCHIPURAM SILK SAREE", cat:"All", price:0, color:"#b8860b", images:["sarees/saree-5/1 (3).jpg","sarees/saree-5/1 (1).jpg","sarees/saree-5/1 (2).jpg","sarees/saree-5/1 (4).jpg","sarees/saree-5/1 (5).jpg","sarees/saree-5/1 (6).jpg","sarees/saree-5/1 (7).jpg"]},
+ {name:"COPPER ZARI CONCEPT / RATHAM MOTIFS AND PEACOCK PURE SILK SAREE", cat:"All", price:0, color:"#27476e", images:["sarees/saree-6/1 (1).jpg","sarees/saree-6/1 (2).jpg","sarees/saree-6/1 (3).jpg","sarees/saree-6/1 (4).jpg","sarees/saree-6/1 (5).jpg","sarees/saree-6/1 (6).jpg","sarees/saree-6/1 (7).jpg","sarees/saree-6/1 (8).jpg","sarees/saree-6/1 (9).jpg"]},
+ {name:"TISSUE KANJIVARAM SAREE ZARI ON WARP AND WEPT LONG BORDER WITH CORAL PINK AND EMERALD GREEN COLOUR", cat:"All", price:0, color:"#6b8f5e", images:["sarees/saree-7/1 (1).jpg","sarees/saree-7/1 (2).jpg","sarees/saree-7/1 (3).jpg"]},
+ {name:"GOLDEN TISSUE KANJIVARAM SAREE ZARI ON WARP AND WEPT / GOLDEN YELLOW AND RED COLOUR COMBINATION", cat:"All", price:0, color:"#6d2038", images:["sarees/saree-8/1 (1).jpg","sarees/saree-8/1 (2).jpg","sarees/saree-8/1 (3).jpg","sarees/saree-8/1 (4).jpg"]},
+ {name:"ROYAL BLUE STAR BUTTA KANCHIPURAM PURE SILK SAREE ", cat:"All", price:0, color:"#7a1f2b", images:["sarees/saree-9/1 (1).jpg","sarees/saree-9/1 (2).jpg","sarees/saree-9/1 (3).jpg","sarees/saree-9/1 (4).jpg","sarees/saree-9/1 (5).jpg","sarees/saree-9/1 (6).jpg","sarees/saree-9/1 (7).jpg","sarees/saree-9/1 (8).jpg","sarees/saree-9/1 (9).jpg","sarees/saree-9/1 (10).jpg","sarees/saree-9/1 (11).jpg"]},
+ {name:"LONG BORDER RATHAM CHAKKRAM INSPIRED MOTIFS ON BORDER / PINK AND DARK BROWN COLOUR COMBO / BEAUTIFUL FLORAL MOTIFS ON BODY & GRAND PALLU", cat:"All", price:0, color:"#8a7a2a", images:["sarees/saree-10/1 (1).jpg","sarees/saree-10/1 (2).jpg","sarees/saree-10/1 (3).jpg","sarees/saree-10/1 (4).jpg","sarees/saree-10/1 (5).jpg","sarees/saree-10/1 (6).jpg","sarees/saree-10/1 (7).jpg","sarees/saree-10/1 (8).jpg","sarees/saree-10/1 (9).jpg","sarees/saree-10/1 (10).jpg"]},
+ {name:"KATTAM BUTTA PURE KANCHIPURAM SILK SAREE / ARAKKU COLOUR ", cat:"All", price:0, color:"#1f5a43", images:["sarees/saree-11/1 (1).jpg","sarees/saree-11/1 (2).jpg","sarees/saree-11/1 (3).jpg","sarees/saree-11/1 (4).jpg","sarees/saree-11/1 (5).jpg","sarees/saree-11/1 (6).jpg"]},
+ {name:"KORVAI KILI PACHAI AND RED SMALL BORDER BEAUTIFULL PURE SILK KANJIVARAM", cat:"korvai", price:0, color:"#c2185b", images:["sarees/saree-12/1.jpg","sarees/saree-12/1 (1).jpg","sarees/saree-12/1 (2).jpg","sarees/saree-12/1 (3).jpg","sarees/saree-12/1 (4).jpg","sarees/saree-12/1 (5).jpg","sarees/saree-12/1 (6).jpg"]},
+ {name:"8 KOL TEMPLE BORDER SEEPU REKU MUNDHANI SIMPLE KANCHIPURAM SAREE", cat:"8 kol", price:0, color:"#6d2038", images:["sarees/saree-13/1 (5).jpg","sarees/saree-13/1 (2).jpg","sarees/saree-13/1 (3).jpg","sarees/saree-13/1 (4).jpg","sarees/saree-13/1 (1).jpg"]},
+ {name:"8 KOL TEMPLE BORDER SEEPU REKU MUNDHANI SIMPLE KANCHIPURAM SAREE", cat:"8 kol", price:0, color:"#27476e", images:["sarees/saree-14/1 (1).jpg","sarees/saree-14/1 (2).jpg","sarees/saree-14/1 (3).jpg","sarees/saree-14/1 (4).jpg","sarees/saree-14/1 (5).jpg","sarees/saree-14/1 (6).jpg","sarees/saree-14/1 (7).jpg"]},
+ {name:"COFFEE BROWN LONG BORDER / SMALL CHECKS BORDER GRAND PALLU / PURE SILK SAREE ", cat:"All", color:"#8a7a2a", images:["sarees/saree-15/1 (1).jpg","sarees/saree-15/1 (2).jpg","sarees/saree-15/1 (3).jpg","sarees/saree-15/1 (4).jpg","sarees/saree-15/1 (5).jpg","sarees/saree-15/1 (6).jpg"]},
+ {name:"CHECKS & MAYIL CHAKKRAM ROYAL BLUE BODY - PINK BORDER / KORVAI PURE SILK SAREE", cat:"korvai", color:"#7a1f2b", images:["sarees/saree-16/1 (1).jpg","sarees/saree-16/1 (2).jpg","sarees/saree-16/1 (3).jpg","sarees/saree-16/1 (4).jpg","sarees/saree-16/1 (5).jpg","sarees/saree-16/1 (6).jpg","sarees/saree-16/1 (7).jpg"]},
+ {name:"PURE 2 GRAM KORVAI STUNNER COLOUR KANJIVARAM SAREE / ORAGNE BRICK WITH BLUE BORDER & PALLU / PURE GRAND SILK SAREE", cat:"korvai", color:"#1f5a43", images:["sarees/saree-17/1 (2).jpg","sarees/saree-17/1 (1).jpg","sarees/saree-17/1 (3).jpg","sarees/saree-17/1 (4).jpg","sarees/saree-17/1 (5).jpg","sarees/saree-17/1 (6).jpg","sarees/saree-17/1 (7).jpg","sarees/saree-17/1 (8).jpg","sarees/saree-17/1 (9).jpg"]},
+ {name:"KORVAI VAIRAVOOSI WITH YAZHALI BUTTAS AND LIME YELLOW BORDER ", cat:"korvai", color:"#c2185b", images:["sarees/saree-18/1 (9).jpg","sarees/saree-18/1 (2).jpg","sarees/saree-18/1 (3).jpg","sarees/saree-18/1 (4).jpg","sarees/saree-18/1 (5).jpg","sarees/saree-18/1 (6).jpg","sarees/saree-18/1 (7).jpg","sarees/saree-18/1 (8).jpg","sarees/saree-18/1 (1).jpg"]},
+ {name:"8 KOL SILVER ZARI LINES ON THE BODY & TEMPLE REKU ON BORDER BEAUTIFULL SAREE PURE SILK", cat:"8 kol", color:"#27476e", images:["sarees/saree-19/1 (3).jpg","sarees/saree-19/1 (2).jpg","sarees/saree-19/1 (1).jpg","sarees/saree-19/1 (4).jpg","sarees/saree-19/1 (5).jpg","sarees/saree-19/1 (6).jpg"]},
+ {name:"ANTIQUE GOLD PURE SILK SAREE WITH GRAND ZARI BORDER", cat:"All", price:0, color:"#a87518", images:["sarees/saree-20/IMG20261208161457.jpg","sarees/saree-20/IMG20261208161541.jpg","sarees/saree-20/IMG20261208161700.jpg","sarees/saree-20/IMG20261208161816.jpg","sarees/saree-20/IMG20261208161909.jpg","sarees/saree-20/IMG20261208161930.jpg"]},
+ {name:"SKY BLUE CHECKS PURE SILK SAREE WITH PURPLE ZARI BORDER", cat:"korvai", price:0, color:"#20a6b5", images:["sarees/saree-21/IMG20261208160943.jpg","sarees/saree-21/IMG20261208161015.jpg","sarees/saree-21/IMG20261208161054.jpg","sarees/saree-21/IMG20261208161118.jpg","sarees/saree-21/IMG20261208161209.jpg","sarees/saree-21/IMG20261208161238.jpg","sarees/saree-21/IMG20261208161304.jpg"]},
+ {name:"MAROON LEAF BUTTA PURE SILK SAREE WITH GOLD ZARI PALLU", cat:"All", price:0, color:"#92263d", images:["sarees/saree-22/IMG20261208160305.jpg","sarees/saree-22/IMG20261208160352.jpg","sarees/saree-22/IMG20261208160427.jpg","sarees/saree-22/IMG20261208160527.jpg","sarees/saree-22/IMG20261208160538.jpg"]}
+];
+// =================== END EDIT ===================
+
+var $=function(i){return document.getElementById(i)};
+var cur="All";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t)}
+function pic(p,i,cls,small){
+  var s=p.images[i];
+  return s?'<img class="'+cls+'" src="'+esc(s)+'" alt="'+esc(p.name)+'" loading="lazy">'
+          :'<div class="'+cls+' g" style="background:linear-gradient(160deg,'+p.color+',#00000066)">PHOTO COMING SOON</div>';
+}
+function cardHTML(p,i){
+  return '<a class="card" href="#p'+i+'">'+pic(p,0,"ph",true)+'<div class="info"><span class="cat">'+esc(p.cat)+'</span><h3 class="nm">'+esc(p.name)+'</h3></div></a>';
+}
+function renderList(){
+  var l=PRODUCTS.map(function(p,i){return {p:p,i:i}}).filter(function(o){return cur==="All"||o.p.cat===cur});
+  $("grid").innerHTML=l.map(function(o){return cardHTML(o.p,o.i)}).join("");
+}
+var cats=["All"].concat(PRODUCTS.map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+$("chips").innerHTML=cats.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-c="'+c+'">'+c+'</button>'}).join("");
+$("chips").onclick=function(e){var c=e.target.getAttribute("data-c");if(!c)return;cur=c;
+  [].forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-c")===c)});renderList()};
+
+function showDetail(i){
+  var p=PRODUCTS[i], n=Math.max(p.images.length,1);
+  var specs=p.specs||DEFAULTS.specs, notes=p.notes||DEFAULTS.notes, desc=p.desc||DEFAULTS.desc;
+  specs=specs.map(function(s){return s[0]==="Length"?[s[0],""]:s});
+  var slides="",thumbs="";
+  for(var k=0;k<n;k++){
+    slides+='<div class="slide">'+pic(p,k,"")+'</div>';
+    thumbs+='<button class="th'+(k?'':' on')+'" data-k="'+k+'" aria-label="Photo '+(k+1)+'">'+pic(p,k,"",true)+'</button>';
+  }
+  var nav=n>1?'<button class="nv l" aria-label="Previous">‹</button><button class="nv r" aria-label="Next">›</button>':'';
+  $("det").innerHTML=
+   '<div><div class="gal"><div class="track" id="track">'+slides+'</div>'+nav+'<div class="cnt" id="cnt">1 / '+n+'</div></div>'+(n>1?'<div class="thumbs" id="thumbs">'+thumbs+'</div>':'')+'</div>'+
+   '<div class="dt"><h2>'+esc(p.name)+'</h2>'+
+   '<a class="b b1" target="_blank" rel="noopener" href="'+wa("Hi, I’d like to know more about: "+p.name)+'">Enquire on WhatsApp</a>'+
+   '<a class="b b2" target="_blank" rel="noopener" href="'+wa("Hi, I’d like to order: "+p.name)+'">Order on WhatsApp</a>'+
+   '<p class="dsc">'+esc(desc)+'</p>'+
+   '<div class="sp">'+specs.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div>'+
+   '<ul class="nt">'+notes.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>';
+  var tr=$("track");
+  function go(k){tr.scrollTo({left:k*tr.clientWidth,behavior:"smooth"})}
+  function idx(){return Math.round(tr.scrollLeft/tr.clientWidth)}
+  tr.onscroll=function(){var k=idx();$("cnt").textContent=(k+1)+" / "+n;
+    [].forEach.call(document.querySelectorAll(".th"),function(t,j){t.classList.toggle("on",j===k)})};
+  var L=document.querySelector(".nv.l"),R=document.querySelector(".nv.r");
+  if(L){L.onclick=function(){go(Math.max(0,idx()-1))};R.onclick=function(){go(Math.min(n-1,idx()+1))}}
+  if($("thumbs"))$("thumbs").onclick=function(e){var b=e.target.closest(".th");if(b)go(+b.getAttribute("data-k"))};
+  [].forEach.call(tr.querySelectorAll("img"),function(im){im.onclick=function(){$("lb").firstChild.src=im.src;$("lb").classList.add("on")}});
+  var rel=PRODUCTS.map(function(q,j){return j}).filter(function(j){return j!==i});
+  rel.sort(function(a,b){return (PRODUCTS[b].cat===p.cat)-(PRODUCTS[a].cat===p.cat)});
+  $("more").innerHTML=rel.slice(0,4).map(function(j){return cardHTML(PRODUCTS[j],j)}).join("");
+  document.title=p.name+" –KANCHIWEAVESCHARM";
+}
+$("lb").onclick=function(){this.classList.remove("on")};
+document.onkeydown=function(e){if(e.key==="Escape")$("lb").classList.remove("on")};
+
+function route(){
+  var m=location.hash.match(/^#p(\d+)$/);
+  if(m&&PRODUCTS[+m[1]]){$("list").hidden=true;$("detail").hidden=false;showDetail(+m[1])}
+  else{$("detail").hidden=true;$("list").hidden=false;document.title="KANCHIWEAVESCHARM"}
+  if(location.hash!=="#contact")window.scrollTo(0,0);
+}
+window.onhashchange=route;
+renderList();route();
+</script>
+</body>
+</html>
